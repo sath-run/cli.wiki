@@ -15,7 +15,7 @@
 
 1. 拉取镜像
 ```
-Docker pull zengxinzhy/sath
+docker pull zengxinzhy/sath
 ```
 
 2. 启动镜像
