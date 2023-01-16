@@ -36,6 +36,13 @@ docker run -d -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/sath:/usr/loc
 docker exec <sath_container_id> sath status
 ```
 
+其结果大致如下：
+```
+SATH Version: 1.0.0
+SATH Engine is running
+  Use: `sath jobs` to view the current running jobs
+```
+
 若返回的status为running，说明赛德镜像已经成功运行，若status为waiting，则使用下面命令启动程序：
 
 ```
