@@ -6,9 +6,6 @@
 
 <img width="713" alt="image" src="https://user-images.githubusercontent.com/4088232/212714944-549e2899-c702-41f1-aab0-c09f4f845362.png">
 
-
-# 赛德镜像简介
-
 赛德镜像部署在Docker Hub中，地址为[zengxinzhy/sath](https://hub.docker.com/repository/docker/zengxinzhy/sath/general)，镜像中打包了[SATH CLI](https://github.com/sath-run/cli)和[SATH Engine](https://github.com/sath-run/engine)两个程序
 
 # 赛德镜像的运行
