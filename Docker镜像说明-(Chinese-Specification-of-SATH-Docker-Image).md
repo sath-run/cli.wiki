@@ -53,12 +53,12 @@ docker exec <sath_container_id> sath start
 
 赛德镜像启动后，其会根据调度逻辑自动拉取所需的制药算法的镜像，并启动相应的容器
 
-赛德拉取的镜像都有Key为`run.sath.author`的tag，若需获取所以赛德内部拉取的镜像，运行：
+赛德拉取的镜像都有Key为`run.sath.author`的label，若需获取所有赛德内部拉取的镜像，运行：
 ```
 docker images --filter label=run.sath.author
 ```
 
-赛德程序启动的容易，都带有key为`run.sath.starter`的tag，若需获取所以赛德启动的容器，运行：
+赛德程序启动的容器，都带有key为`run.sath.starter`的label，若需获取所有赛德内部启动的容器，运行：
 ```
 docker ps --filter label=run.sath.starter
 ```
