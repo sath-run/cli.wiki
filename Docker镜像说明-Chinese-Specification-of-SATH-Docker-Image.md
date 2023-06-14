@@ -18,7 +18,7 @@ docker pull zengxinzhy/sath
 2. 启动镜像
 赛德程序需要以Docker Out Of Docker的形式来运行，运行赛德镜像之前，首先需要为其创建一个空文件夹以保存数据，假设我们创建的文件夹为/tmp/sath。启动赛德镜像的命令为：
 ```
-docker run -d -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/sath:/usr/local/sath/data zengxinzhy/sath
+docker run -d --name sath -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/sath:/usr/local/sath/data zengxinzhy/sath --data /tmp/sath
 ```
 
 `-v /var/run/docker.sock:/var/run/docker.sock`是Docker Out Of Docker的运行指令
