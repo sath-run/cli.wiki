@@ -10,12 +10,12 @@
 
 # 赛德镜像的运行
 
-1. 拉取镜像
+## 1. 拉取镜像
 ```
 docker pull zengxinzhy/sath
 ```
 
-2. 启动镜像
+## 2. 启动镜像
 赛德程序需要以Docker Out Of Docker的形式来运行，运行赛德镜像之前，首先需要为其创建一个空文件夹以保存数据，假设我们创建的文件夹为/tmp/sath。启动赛德镜像的命令为：
 ```
 docker run -d --name sath-engine -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/sath:/usr/local/sath/data zengxinzhy/sath --data /tmp/sath
@@ -27,6 +27,13 @@ docker run -d --name sath-engine -v /var/run/docker.sock:/var/run/docker.sock -v
 
 `--data /tmp/sath`是命令行参数，为了告诉sath容器这个文件夹在host的具体地址
 
+## 3. 启动SATH程序
+
+```
+docker exec <sath_container_id> sath start
+```
+其中，<sath_container_id>为赛德容器的container id
+
 运行完该命令后，可用以下命令查看赛德镜像的状态：
 
 ```
@@ -34,19 +41,19 @@ docker exec <sath_container_id> sath status
 ```
 
 其结果大致如下：
+
 ```
-SATH Version: 1.0.0
+SATH Version: 1.6.0
 SATH Engine is running
-  Use: `sath jobs` to view the current running jobs
+[map[execId:--N-4PFXZ_9mo5KYtMWbOV]]
+Current running jobs:
+*****************************************
+   --N-4PFXZ_9mo5KYtMWbOV
+*****************************************
+Use: `sath jobs` to view detail of jobs
 ```
 
-若返回的status为running，说明赛德镜像已经成功运行，若status为waiting，则使用下面命令启动程序：
-
-```
-docker exec <sath_container_id> sath start
-```
-
-其中，<sath_container_id>为赛德容器的container id
+若返回的status为running，说明赛德镜像已经成功运行。
 
 赛德镜像启动后，其会根据调度逻辑自动拉取所需的制药算法的镜像，并启动相应的容器
 
@@ -60,7 +67,7 @@ docker images --filter label=run.sath.author
 docker ps --filter label=run.sath.starter
 ```
 
-# 3. 查看任务状态
+## 4. 查看任务状态
 赛德镜像中，包含了SATH CLI程序，若需查看CLI实用说明，等第二步的赛德程序启动后，运行其相应的container，命令为sath：
 ```
 docker exec <sath_container_id> sath
@@ -85,7 +92,7 @@ JOB ID     STATUS     PROGRESS   IMAGE                          CONTAINER ID    
 docker exec <sath_container_id> sath jobs -f
 ```
 
-# 4. 查看日志
+# 查看日志
 
 若要查看已完成的所有任务的状态，只需在jobs命令中加上-a的flag：
 ```
